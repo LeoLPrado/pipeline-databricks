@@ -1,0 +1,10 @@
+{"product_id": 1, "category": "Decoração", "operation": "INSERT", "price": 199.9, "product_name": "Árvore de Natal 1,80m", "timestamp": "2026-11-01 08:00:00"}
+{"product_id": 2, "category": "Decoração", "operation": "INSERT", "price": 39.9, "product_name": "Pisca-pisca 200 LEDs", "timestamp": "2026-11-01 08:00:00"}
+{"product_id": 3, "category": "Alimentos", "operation": "INSERT", "price": 29.9, "product_name": "Panetone Trufado", "timestamp": "2026-11-01 08:00:00"}
+{"product_id": 4, "category": "Alimentos", "operation": "INSERT", "price": 89.9, "product_name": "Peru de Natal", "timestamp": "2026-11-01 08:00:00"}
+{"product_id": 5, "category": "Decoração", "operation": "INSERT", "price": 59.9, "product_name": "Boneco de Neve", "timestamp": "2026-11-01 08:00:00"}
+{"product_id": 6, "category": "Brinquedos", "operation": "INSERT", "price": 49.9, "product_name": "Quebra-cabeça 1000 peças", "timestamp": "2026-11-01 08:00:00"}
+{"product_id": 7, "category": "Brinquedos", "operation": "INSERT", "price": 79.9, "product_name": "Carrinho de Controle Remoto", "timestamp": "2026-11-01 08:00:00"}
+{"product_id": 8, "category": "Presentes", "operation": "INSERT", "price": 119.9, "product_name": "Kit de Presente", "timestamp": "2026-11-01 08:00:00"}
+{"product_id": 9, "category": "Presentes", "operation": "INSERT", "price": 69.9, "product_name": "Calendário do Advento", "timestamp": "2026-11-01 08:00:00"}
+{"product_id": 10, "category": "Decoração", "operation": "INSERT", "price": 19.9, "product_name": "Meia de Natal", "timestamp": "2026-11-01 08:00:00"}

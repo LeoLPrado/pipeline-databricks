@@ -13,7 +13,12 @@ resources:
           depends_on:
             - task_key: setup
           pipeline_task:
-            pipeline_id: 6137434a-8dae-4186-8fb1-a7e76e91a334
+            pipeline_id: ${resources.pipelines.sdp_vendas.id}
+
+      trigger:
+        pause_status: UNPAUSED
+        file_arrival:
+          url: ${var.source_volume_path}/
 
       max_concurrent_runs: 1
 

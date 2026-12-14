@@ -4,7 +4,11 @@ resources:
       name: sdp-vendas
 
       configuration:
-        source: "/Volumes/sdp_project/sdp_landing/source"
+        source: "${var.source_volume_path}"
+        catalog: "${var.catalog}"
+        bronze_schema: "${var.bronze_schema}"
+        silver_schema: "${var.silver_schema}"
+        gold_schema: "${var.gold_schema}"
 
       libraries:
         - glob:
@@ -19,8 +23,8 @@ resources:
         - glob:
             include: ../src/sdp_vendas/customers/customers-pipeline.sql
 
-      catalog: sdp_project
-      schema: sdp_vendas
+      catalog: ${var.catalog}
+      schema: ${var.pipeline_schema}
 
       channel: CURRENT
       continuous: false

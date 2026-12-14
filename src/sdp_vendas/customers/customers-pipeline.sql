@@ -1,5 +1,5 @@
 -- Customers Bronze
-CREATE OR REFRESH STREAMING TABLE sdp_project.sdp_bronze.customers_bronze
+CREATE OR REFRESH STREAMING TABLE ${catalog}.${bronze_schema}.customers_bronze
 COMMENT "Raw data from customers CDC feed"
 TBLPROPERTIES(
     "quality" = "bronze",
@@ -13,7 +13,7 @@ FROM STREAM read_files("${source}/customers", format => 'JSON');
 
 
 -- Customers Bronze cleaned, preparing data before cdc
-CREATE OR REFRESH STREAMING TABLE sdp_project.sdp_bronze.customers_bronze_cleaned
+CREATE OR REFRESH STREAMING TABLE ${catalog}.${bronze_schema}.customers_bronze_cleaned
 (
     CONSTRAINT valid_operation EXPECT (operation IS NOT NULL) ON VIOLATION FAIL UPDATE,
     CONSTRAINT valid_id EXPECT (customer_id IS NOT NULL) ON VIOLATION DROP ROW,
@@ -31,13 +31,13 @@ COMMENT "Clean raw bronze timestamp and add data quality constraints"
 AS
 SELECT *,
        to_timestamp(`timestamp`) AS timestamp_datetime
-FROM STREAM sdp_project.sdp_bronze.customers_bronze;
+FROM STREAM ${catalog}.${bronze_schema}.customers_bronze;
 
 
 
 -- Processing CDC data with AUTO CDC INTO
 -- Creating the streaming target table if it's not already created
-CREATE OR REFRESH STREAMING TABLE sdp_project.sdp_silver.scd_t1_customers_silver
+CREATE OR REFRESH STREAMING TABLE ${catalog}.${silver_schema}.scd_t1_customers_silver
 COMMENT "SCD type 1 Historical customer data";
 
 -- Perform SCD TYPE 1
@@ -45,8 +45,8 @@ COMMENT "SCD type 1 Historical customer data";
 -- MERGE INTO -> Batch style
 -- AUTO CDC INTO -> Streaming style
 CREATE FLOW scd_t1_customers_flow AS
-AUTO CDC INTO sdp_project.sdp_silver.scd_t1_customers_silver
-FROM STREAM sdp_project.sdp_bronze.customers_bronze_cleaned
+AUTO CDC INTO ${catalog}.${silver_schema}.scd_t1_customers_silver
+FROM STREAM ${catalog}.${bronze_schema}.customers_bronze_cleaned
     KEYS (customer_id)
     APPLY AS DELETE WHEN operation = 'DELETE'
     SEQUENCE BY timestamp_datetime
@@ -55,13 +55,13 @@ FROM STREAM sdp_project.sdp_bronze.customers_bronze_cleaned
 
 
 -- Gold agg
-CREATE OR REPLACE MATERIALIZED VIEW sdp_project.sdp_gold.sales_by_city_gold AS
+CREATE OR REPLACE MATERIALIZED VIEW ${catalog}.${gold_schema}.sales_by_city_gold AS
 SELECT
   c.city                        AS city,            -- CONSIDERANDO QUE A CIDADE DO CLIENTE SEJA A CIDADE DE ENTREGA !!!!!
   COUNT(DISTINCT c.customer_id) AS total_customers,
   COUNT(o.order_id)             AS total_orders,
   ROUND(SUM(o.total_amount), 2) AS revenue
-FROM sdp_project.sdp_silver.orders_silver AS o
-JOIN sdp_project.sdp_silver.scd_t1_customers_silver AS c
+FROM ${catalog}.${silver_schema}.orders_silver AS o
+JOIN ${catalog}.${silver_schema}.scd_t1_customers_silver AS c
   ON c.customer_id = o.customer_id
 GROUP BY c.city;

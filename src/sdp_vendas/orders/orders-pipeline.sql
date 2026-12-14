@@ -1,5 +1,5 @@
 -- Creating the bronze streaming table from the raw json files in the source volume
-CREATE OR REFRESH STREAMING TABLE sdp_project.sdp_bronze.orders_bronze AS
+CREATE OR REFRESH STREAMING TABLE ${catalog}.${bronze_schema}.orders_bronze AS
 SELECT *,
         current_timestamp() AS processing_time,
         _metadata.file_name AS source_file
@@ -8,7 +8,7 @@ FROM STREAM read_files("${source}/orders",            -- Incremental ingestion w
 
 
 -- Creating the silver streaming table from the table that we've just built
-CREATE OR REFRESH STREAMING TABLE sdp_project.sdp_silver.orders_silver
+CREATE OR REFRESH STREAMING TABLE ${catalog}.${silver_schema}.orders_silver
  (
    CONSTRAINT valid_notifications EXPECT (notification IN ('Y', 'X')),                    -- Returns a warning
    CONSTRAINT valid_date EXPECT (order_timestamp > '2026-11-22') ON VIOLATION DROP ROW,   -- Drop row 
@@ -24,13 +24,13 @@ SELECT order_id,
        total_amount,
        timestamp(order_timestamp) AS order_timestamp,
        notification
-FROM STREAM sdp_project.sdp_bronze.orders_bronze;   -- Incrementally reads from the bronze streaming table
+FROM STREAM ${catalog}.${bronze_schema}.orders_bronze;   -- Incrementally reads from the bronze streaming table
 
 
 -- Creating the gold Materialized View aggregating the silver table by order data
-CREATE OR REFRESH MATERIALIZED VIEW sdp_project.sdp_gold.orders_by_date_gold AS
+CREATE OR REFRESH MATERIALIZED VIEW ${catalog}.${gold_schema}.orders_by_date_gold AS
 SELECT DATE(order_timestamp) AS order_date,
        COUNT(*) AS total_daily_orders,
        ROUND(SUM(total_amount), 2) AS total_daily_revenue
-FROM sdp_project.sdp_silver.orders_silver
+FROM ${catalog}.${silver_schema}.orders_silver
 GROUP BY DATE(order_timestamp);

@@ -1,0 +1,52 @@
+
+bundle:
+  name: sdp-databricks
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog used by SDP.
+    default: sdp_project
+
+  landing_schema:
+    description: Schema containing source data.
+    default: sdp_landing
+
+  bronze_schema:
+    description: Schema containing Bronze data.
+    default: sdp_bronze
+
+  silver_schema:
+    description: Schema containing Silver data.
+    default: sdp_silver
+
+  gold_schema:
+    description: Schema containing Gold data.
+    default: sdp_gold
+
+  pipeline_schema:
+    description: Schema used by the sales pipeline.
+    default: sdp_vendas
+
+  source_volume_path:
+    description: Volume path containing source files.
+    default: /Volumes/${var.catalog}/${var.landing_schema}/source
+
+targets:
+  dev:
+    default: true
+    mode: development
+
+    presets:
+      source_linked_deployment: false
+
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+
+  prod:
+    mode: production
+
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}

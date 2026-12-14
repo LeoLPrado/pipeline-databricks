@@ -1,0 +1,30 @@
+resources:
+  pipelines:
+    sdp_vendas:
+      name: sdp-vendas
+
+      configuration:
+        source: "/Volumes/sdp_project/sdp_landing/source"
+
+      libraries:
+        - glob:
+            include: ../src/sdp_vendas/status/status-pipeline.sql
+
+        - glob:
+            include: ../src/sdp_vendas/products/products-pipeline.sql
+
+        - glob:
+            include: ../src/sdp_vendas/orders/orders-pipeline.sql
+
+        - glob:
+            include: ../src/sdp_vendas/customers/customers-pipeline.sql
+
+      catalog: sdp_project
+      schema: sdp_vendas
+
+      channel: CURRENT
+      continuous: false
+      photon: true
+      serverless: true
+
+      root_path: ../src/sdp_vendas

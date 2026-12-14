@@ -39,11 +39,9 @@ targets:
     default: true
     mode: development
 
-    presets:
-      source_linked_deployment: false
-
     workspace:
       root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+      sync_mode: overwrite
 
   prod:
     mode: production

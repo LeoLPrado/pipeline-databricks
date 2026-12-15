@@ -65,6 +65,27 @@ Foram desenvolvidas seis Materialized Views para disponibilizar diferentes persp
 | `delivered_orders_gold` | Disponibilizar os pedidos entregues e os dias até a entrega. |
 | `canceled_orders_gold` | Disponibilizar os pedidos cancelados e os dias até o cancelamento. |
 
+## Qualidade de dados
+
+As **Data Quality Expectations** validam os registros durante o processamento, com três comportamentos em caso de violação:
+
+| Ação | O que acontece | Exemplos no projeto |
+|---|---|---|
+| Aviso (*warn*) | O registro é mantido e a violação é contabilizada. | Total do pedido maior que zero; nome e endereço do cliente preenchidos. |
+| Descarte (*drop row*) | O registro não segue para a tabela de destino. | Quantidade e preço maiores que zero; e-mail e status válidos. |
+| Falha (*fail update*) | A atualização do pipeline é interrompida. | `customer_id` do pedido e `operation` do cliente preenchidos. |
+
+## Linhagem de dados
+
+Na ingestão, cada registro recebe na Bronze o nome do arquivo JSON de origem, obtido de `_metadata.file_name` e gravado na coluna `source_file`, além do horário de processamento em `processing_time`. Com isso, é possível identificar de qual carga veio cada registro. Essas colunas também são mantidas nas dimensões de clientes e produtos da Silver. O grafo do pipeline complementa essa visão, mostrando as dependências entre as tabelas.
+
+## Observabilidade
+
+O acompanhamento é feito pela própria interface do Databricks:
+
+- **Jobs:** histórico de execuções, status de cada tarefa, tempo de execução (por run e por tarefa) e falhas. O histórico permite comparar as runs e acompanhar o tempo médio de execução.
+- **Pipelines:** grafo com o status e a duração de cada tabela, volumetria (registros gravados, atualizados e removidos), resultados das Expectations e tipo de atualização das Materialized Views. O log de eventos detalha erros e avisos.
+
 ## Orquestração e implantação
 
 A execução é gerenciada pelo [**Lakeflow Jobs**](resources/vendas_job.job.yml). O job é disparado pela chegada de arquivos no Volume, executa o [notebook de setup](src/vendas_job/setup.ipynb) e, em seguida, o [pipeline](resources/sdp_vendas.pipeline.yml).

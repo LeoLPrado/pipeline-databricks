@@ -8,27 +8,21 @@ variables:
   catalog:
     description: Unity Catalog catalog used by SDP.
     default: sdp_project
-
   landing_schema:
     description: Schema containing source data.
     default: sdp_landing
-
   bronze_schema:
     description: Schema containing Bronze data.
     default: sdp_bronze
-
   silver_schema:
     description: Schema containing Silver data.
     default: sdp_silver
-
   gold_schema:
     description: Schema containing Gold data.
     default: sdp_gold
-
   pipeline_schema:
     description: Schema used by the sales pipeline.
     default: sdp_vendas
-
   source_volume_path:
     description: Volume path containing source files.
     default: /Volumes/${var.catalog}/${var.landing_schema}/source
@@ -42,11 +36,22 @@ targets:
       root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
       sync_mode: overwrite
 
+    variables:
+      landing_schema: sdp_landing_dev
+      bronze_schema: sdp_bronze_dev
+      silver_schema: sdp_silver_dev
+      gold_schema: sdp_gold_dev
+      pipeline_schema: sdp_vendas_dev
+
   prod:
     mode: production
 
-    variables:
-      catalog: sdp_project_prod
-
     workspace:
       root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+
+    variables:
+      landing_schema: sdp_landing_prod
+      bronze_schema: sdp_bronze_prod
+      silver_schema: sdp_silver_prod
+      gold_schema: sdp_gold_prod
+      pipeline_schema: sdp_vendas_prod

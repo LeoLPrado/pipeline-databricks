@@ -3,7 +3,7 @@ CREATE OR REFRESH STREAMING TABLE ${catalog}.${bronze_schema}.customers_bronze
 COMMENT "Raw data from customers CDC feed"
 TBLPROPERTIES(
     "quality" = "bronze",
-    "pipeline.reset.allowed" = false
+    "pipelines.reset.allowed" = false
 )
 AS
 SELECT *,

@@ -8,6 +8,8 @@ resources:
           notebook_task:
             notebook_path: ../src/vendas_job/setup.ipynb
             source: WORKSPACE
+            base_parameters:
+              env: ${bundle.target}
 
         - task_key: sdp-pipeline
           depends_on:

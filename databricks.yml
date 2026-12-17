@@ -20,9 +20,6 @@ variables:
   gold_schema:
     description: Schema containing Gold data.
     default: sdp_gold
-  pipeline_schema:
-    description: Schema used by the sales pipeline.
-    default: sdp_vendas
   source_volume_path:
     description: Volume path containing source files.
     default: /Volumes/${var.catalog}/${var.landing_schema}/source
@@ -41,7 +38,6 @@ targets:
       bronze_schema: sdp_bronze_dev
       silver_schema: sdp_silver_dev
       gold_schema: sdp_gold_dev
-      pipeline_schema: sdp_vendas_dev
 
   prod:
     mode: production
@@ -54,4 +50,3 @@ targets:
       bronze_schema: sdp_bronze_prod
       silver_schema: sdp_silver_prod
       gold_schema: sdp_gold_prod
-      pipeline_schema: sdp_vendas_prod
